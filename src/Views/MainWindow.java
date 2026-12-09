@@ -12,7 +12,6 @@ import javax.swing.JOptionPane;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
-import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -26,6 +25,8 @@ public class MainWindow extends JFrame{
     private static JTextField ScrambleLengthInput = new JTextField();
     private static ScrambleCreator sc = new ScrambleCreator();
     private static final JButton GenerateScramebleBtn = new JButton();
+    private static TimerPanel timerPanel = new TimerPanel();
+    private static TimeTablePanel timeTablePanel = new TimeTablePanel();
 
     public MainWindow(){
 
@@ -80,6 +81,8 @@ public class MainWindow extends JFrame{
 
         ContentPanel.setLayout(new FlowLayout());
         ContentPanel.add(scramblePanel);
+        ContentPanel.add(timerPanel);
+        ContentPanel.add(timeTablePanel);
 
         add(TopPanel, BorderLayout.NORTH);
         add(SidePanel, BorderLayout.WEST);
@@ -89,7 +92,7 @@ public class MainWindow extends JFrame{
     private void checkLengthEmpty(){
 
         if(ScrambleLengthInput.getText().isEmpty()) {
-            String input = sc.createScramble(7);
+            String input = sc.createScramble(12);
             scramblePanel.createScrambleLabel(input);
             sc.clearScramble(7);
         }
