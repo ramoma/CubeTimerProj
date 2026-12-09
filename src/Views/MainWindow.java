@@ -21,12 +21,12 @@ public class MainWindow extends JFrame{
     private static final JPanel SidePanel = new JPanel();
     private static final JPanel ContentPanel = new JPanel();
     private static final JLabel TitleLabel = new JLabel();
-    private static ScramblePanel scramblePanel = new ScramblePanel();
-    private static JTextField ScrambleLengthInput = new JTextField();
+    private static final ScramblePanel scramblePanel = new ScramblePanel();
+    private static final JTextField ScrambleLengthInput = new JTextField();
     private static ScrambleCreator sc = new ScrambleCreator();
     private static final JButton GenerateScramebleBtn = new JButton();
-    private static TimerPanel timerPanel = new TimerPanel();
-    private static TimeTablePanel timeTablePanel = new TimeTablePanel();
+    private static final TimerPanel timerPanel = new TimerPanel();
+    private static final TimeTablePanel timeTablePanel = new TimeTablePanel();
 
     public MainWindow(){
 
@@ -43,15 +43,15 @@ public class MainWindow extends JFrame{
 
         TitleLabel.setText("Cube Timer");
 
-        SidePanel.setPreferredSize(new Dimension(100, 0));
+        SidePanel.setPreferredSize(new Dimension(130, 0));
 //        SidePanel.setBackground(Color.BLUE);
         SidePanel.setLayout(new FlowLayout());
-        SidePanel.add(ScrambleLengthInput);
+//        SidePanel.add(ScrambleLengthInput);
         SidePanel.add(GenerateScramebleBtn);
 
         ScrambleLengthInput.setPreferredSize(new Dimension(80, 30));
 
-        GenerateScramebleBtn.setPreferredSize(new Dimension(80,30));
+        GenerateScramebleBtn.setPreferredSize(new Dimension(100,30));
         GenerateScramebleBtn.setText("Scramble");
         GenerateScramebleBtn.setFocusable(false);
         GenerateScramebleBtn.addActionListener(new ActionListener(){
