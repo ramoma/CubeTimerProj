@@ -27,19 +27,11 @@ public class ScramblePanel extends JPanel {
 
     public void createScrambleLabel(String input){
 
-        String html = "<html><body style=\" width=1spx; \" >";
+        String html = "<html><body style=\" width=1spx;\" ><p style=\" text-align:center; \"> ";
         ScrambleLabel.setText(String.format("%s %s",html, input));
 
     }
 
-    public void clearScrambleLabel(){
-        remove(ScrambleLabel);
-        repaint();
-        revalidate();
-        ScrambleLabel.setText("");
-        add(ScrambleLabel);
-
-
-    }
+    public void clearScrambleLabel(){ ScrambleLabel.setText(""); }
 
 }

@@ -1,18 +1,16 @@
 package Views;
 
-import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.ScrollPaneLayout;
 
 import java.awt.Dimension;
-import java.awt.FlowLayout;
 
-public class TimeTablePanel extends JPanel {
-
-    private static final JPanel TablePanel = new JPanel();
+public class TimeTablePanel extends JScrollPane{
 
     TimeTablePanel(){
 
         setPreferredSize(new Dimension(360,90));
-        setLayout(new FlowLayout());
+        setLayout(new ScrollPaneLayout());
 
     }
 

@@ -6,23 +6,21 @@ import java.util.ArrayList;
 public class ScrambleCreator {
 
     private final String[] Moves = {"L", "R", "U", "D", "F", "B"};
-    private Random Turns = new Random();
-    private String Scramble = "";
-    private ArrayList<String> CreateScrambleString;
+    private final Random Turns = new Random();
     private int counter = 0;
 
     public String createScramble(int InputLength){
 
-        CreateScrambleString = new ArrayList<>();
-        CreateScrambleString.add(createScrambleHelper()) ;
+        ArrayList<String> createScrambleString = new ArrayList<>();
+        createScrambleString.add(createScrambleHelper()) ;
 
         do{
 
             String item = createScrambleHelper();
 
-            if(!CreateScrambleString.get(counter).substring(0,1).equals(item.substring(0,1))){
+            if(!createScrambleString.get(counter).substring(0,1).equals(item.substring(0,1))){
 
-                CreateScrambleString.add(item);
+                createScrambleString.add(item);
                 counter++;
 
             }
@@ -30,11 +28,11 @@ public class ScrambleCreator {
 
         }while(counter != InputLength);
 
-        Scramble = CreateScrambleString.toString().substring(1,CreateScrambleString.toString().length() - 1);
-        CreateScrambleString = null;
+        String scramble = createScrambleString.toString().substring(1, createScrambleString.toString().length() - 1);
+        createScrambleString = null;
         counter = 0;
 
-        return Scramble;
+        return scramble;
     }
 
     private String createScrambleHelper(){
@@ -49,7 +47,5 @@ public class ScrambleCreator {
         return item;
 
     }
-
-    public void clearScramble(int InputLength){ Scramble = ""; CreateScrambleString = null;}
 
 }

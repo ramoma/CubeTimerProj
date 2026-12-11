@@ -8,6 +8,7 @@ import javax.swing.JLabel;
 import javax.swing.JTextField;
 import javax.swing.JButton;
 import javax.swing.JOptionPane;
+import javax.swing.JTable;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
@@ -17,6 +18,7 @@ import java.awt.event.ActionListener;
 
 public class MainWindow extends JFrame{
 
+    private static JTable RecordsTable = new JTable();
     private static final JPanel TopPanel = new JPanel();
     private static final JPanel SidePanel = new JPanel();
     private static final JPanel ContentPanel = new JPanel();
@@ -60,10 +62,10 @@ public class MainWindow extends JFrame{
             public void actionPerformed(ActionEvent actionEvent) {
 
                 scramblePanel.clearScrambleLabel();
-                if(ScrambleLengthInput.getText().isEmpty()){ checkLengthEmpty(); }
+                if(ScrambleLengthInput.getText().trim().isEmpty()){ checkLengthEmpty(); }
                 try{
                     
-                    int length = Integer.parseInt(ScrambleLengthInput.getText());
+                    int length = Integer.parseInt(ScrambleLengthInput.getText().trim());
 
                     String NewScramble = sc.createScramble(length);
 
@@ -79,6 +81,8 @@ public class MainWindow extends JFrame{
             }
         });
 
+        timeTablePanel.add(RecordsTable);
+
         ContentPanel.setLayout(new FlowLayout());
         ContentPanel.add(scramblePanel);
         ContentPanel.add(timerPanel);
@@ -91,10 +95,10 @@ public class MainWindow extends JFrame{
 
     private void checkLengthEmpty(){
 
-        if(ScrambleLengthInput.getText().isEmpty()) {
+        if(ScrambleLengthInput.getText().trim().isEmpty()) {
             String input = sc.createScramble(12);
             scramblePanel.createScrambleLabel(input);
-            sc.clearScramble(7);
+//            sc.clearScramble(12);
         }
     }
 

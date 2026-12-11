@@ -10,9 +10,6 @@ import java.awt.FlowLayout;
 import java.awt.Color;
 import java.awt.Font;
 
-import java.text.SimpleDateFormat;
-import java.util.Date;
-
 public class TimerPanel extends JPanel{
 
     private static int timeMiliseconds = 0;
