@@ -11,8 +11,12 @@ import javax.swing.Timer;
 public class TimerInit implements KeyListener{
 
     public boolean timerOn = false;
-    private TimerPanel panel = null;
-    private Timer timer;
+    private TimerPanel panel;
+    private final Timer mainTimer = new Timer(1000, e->{
+
+        panel.addTick();
+
+    });
 
     public TimerInit(TimerPanel panel){
 
@@ -31,12 +35,11 @@ public class TimerInit implements KeyListener{
         int action = keyEvent.getKeyCode();
         if(action == KeyEvent.VK_SPACE && !timerOn) {
             panel.readyTimer();
-            timer = new Timer(5000, e -> setTimerGo());
-            timer.setRepeats(false);
-            timer.start();
+            setTimerGo();
         } else {
 
             panel.unreadyTimer();
+            stopTimer();
 
         }
 
@@ -48,21 +51,19 @@ public class TimerInit implements KeyListener{
         int action = keyEvent.getKeyCode();
         if(action == KeyEvent.VK_SPACE && !timerOn) {
             stopTimer();
+            panel.resetTimer();
             panel.unreadyTimer();
             return;
         }
-        stopTimer();
         panel.unreadyTimer();
-
+        mainTimer.start();
 
     }
 
     private void setTimerGo(){
 
-        System.out.println("timer went off");
         stopTimer();
         panel.timerGo();
-        panel.addTick();
         timerOn = true;
 
     }
@@ -70,7 +71,7 @@ public class TimerInit implements KeyListener{
     private void stopTimer(){
 
         try{
-            timer.stop();
+            mainTimer.stop();
             timerOn = false;
         }
         catch(Exception e){

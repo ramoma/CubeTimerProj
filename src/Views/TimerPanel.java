@@ -10,9 +10,14 @@ import java.awt.FlowLayout;
 import java.awt.Color;
 import java.awt.Font;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
+
 public class TimerPanel extends JPanel{
 
-    private static double time = 0.00;
+    private static int timeMiliseconds = 0;
+    private static int timeMinutes = 0;
+    private static int timeHours = 0;
     private static final JPanel TimePanel = new JPanel();
     private static JLabel TimeLabel = new JLabel();
     private static TimerInit timerInit;
@@ -28,7 +33,7 @@ public class TimerPanel extends JPanel{
         TimePanel.setPreferredSize(new Dimension(300,200));
         TimePanel.add(TimeLabel);
 
-        TimeLabel.setText(String.format("%.2f", time));
+        TimeLabel.setText("0:0:0");
         TimeLabel.setFont(new Font("JetBrains Mono",Font.BOLD, 50));
 
         add(TimePanel);
@@ -39,6 +44,19 @@ public class TimerPanel extends JPanel{
     public void timerGo(){ TimeLabel.setForeground(Color.GREEN); }
     public void unreadyTimer(){ TimeLabel.setForeground(Color.BLACK); }
 
-    public void addTick(){ time += 0.01; TimeLabel.setText(String.format("%.2f",time));}
+    public void addTick(){
+        timeMiliseconds += 1;
+        if(timeMiliseconds == 60) { timeMinutes++; timeMiliseconds = 0;}
+        if(timeMinutes == 60) {timeHours++; timeMinutes = 0;}
+        TimeLabel.setText(String.format("%d:%d:%d",timeHours, timeMinutes,timeMiliseconds));
+    }
+
+    public void resetTimer(){
+
+        TimeLabel.setText("0:0:0");
+        timeMiliseconds = 0;
+        timeMinutes = 0;
+        timeHours = 0;
+    }
 
 }
