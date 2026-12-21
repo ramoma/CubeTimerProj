@@ -1,6 +1,7 @@
 package Backend;
 
 import Views.TimerPanel;
+import Views.AverageTimePanel;
 
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
@@ -41,7 +42,6 @@ public class TimerInit implements KeyListener{
             setTimerGo();
             return;
         }
-        System.out.println("peen");
         th.insertRowData(panel.getTime(), "here");
         panel.unreadyTimer();
         stopTimer();

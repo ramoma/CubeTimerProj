@@ -1,5 +1,7 @@
 package Backend;
 
+import Views.AverageTimePanel;
+
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
@@ -9,6 +11,7 @@ public class TableHandler extends JTable{
 
     private static int count = 0;
     private static DefaultTableModel model;
+    private static final AverageTimePanel avgPanel = new AverageTimePanel();
 
     public TableHandler(){
 
@@ -25,7 +28,8 @@ public class TableHandler extends JTable{
     public void insertRowData(String time, String place){
 
         count++;
-        System.out.println(getRowCount());
+        System.out.println(model.getRowCount());
+        avgPanel.calculateAverage(model);
         model.addRow(new Object[] {count, time, place});
 
 

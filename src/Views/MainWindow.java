@@ -28,7 +28,7 @@ public class MainWindow extends JFrame{
     private static final JButton GenerateScramebleBtn = new JButton();
     private static final TimerPanel timerPanel = new TimerPanel();
     private static final TableHandler th = new TableHandler();
-    private static TimerInit timer;
+    private static final AverageTimePanel AVGPanel = new AverageTimePanel();
 
     public MainWindow(){
 
@@ -92,6 +92,7 @@ public class MainWindow extends JFrame{
         add(TopPanel, BorderLayout.NORTH);
         add(SidePanel, BorderLayout.WEST);
         add(ContentPanel, BorderLayout.CENTER);
+        add(AVGPanel, BorderLayout.EAST);
     }
 
     private void checkLengthEmpty(){
