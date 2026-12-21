@@ -8,7 +8,7 @@ import javax.swing.JLabel;
 import javax.swing.JTextField;
 import javax.swing.JButton;
 import javax.swing.JOptionPane;
-import javax.swing.JTable;
+import javax.swing.JScrollPane;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
@@ -18,7 +18,6 @@ import java.awt.event.ActionListener;
 
 public class MainWindow extends JFrame{
 
-    private static JTable RecordsTable = new JTable();
     private static final JPanel TopPanel = new JPanel();
     private static final JPanel SidePanel = new JPanel();
     private static final JPanel ContentPanel = new JPanel();
@@ -28,7 +27,8 @@ public class MainWindow extends JFrame{
     private static ScrambleCreator sc = new ScrambleCreator();
     private static final JButton GenerateScramebleBtn = new JButton();
     private static final TimerPanel timerPanel = new TimerPanel();
-    private static final TimeTablePanel timeTablePanel = new TimeTablePanel();
+    private static final TableHandler th = new TableHandler();
+    private static TimerInit timer;
 
     public MainWindow(){
 
@@ -81,7 +81,8 @@ public class MainWindow extends JFrame{
             }
         });
 
-        timeTablePanel.add(RecordsTable);
+        JScrollPane timeTablePanel = new JScrollPane(th);
+        timeTablePanel.setPreferredSize(new Dimension(360,90));
 
         ContentPanel.setLayout(new FlowLayout());
         ContentPanel.add(scramblePanel);

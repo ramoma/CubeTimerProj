@@ -12,13 +12,12 @@ import java.awt.Font;
 
 public class TimerPanel extends JPanel{
 
-    private static int timeMiliseconds = 0;
+    private static int timeMilliseconds = 0;
     private static int timeMinutes = 0;
     private static int timeHours = 0;
     private static final JPanel TimePanel = new JPanel();
     private static JLabel TimeLabel = new JLabel();
     private static TimerInit timerInit;
-
     TimerPanel(){
 
         setPreferredSize(new Dimension(360,200));
@@ -42,16 +41,22 @@ public class TimerPanel extends JPanel{
     public void unreadyTimer(){ TimeLabel.setForeground(Color.BLACK); }
 
     public void addTick(){
-        timeMiliseconds += 1;
-        if(timeMiliseconds == 60) { timeMinutes++; timeMiliseconds = 0;}
+        timeMilliseconds += 1;
+        if(timeMilliseconds == 999) { timeMinutes++; timeMilliseconds = 0;}
         if(timeMinutes == 60) {timeHours++; timeMinutes = 0;}
-        TimeLabel.setText(String.format("%d:%d:%d",timeHours, timeMinutes,timeMiliseconds));
+        TimeLabel.setText(String.format("%d:%d.%d",timeHours, timeMinutes, timeMilliseconds));
+    }
+
+    public String getTime(){
+
+        return TimeLabel.getText();
+
     }
 
     public void resetTimer(){
 
         TimeLabel.setText("0:0:0");
-        timeMiliseconds = 0;
+        timeMilliseconds = 0;
         timeMinutes = 0;
         timeHours = 0;
     }
