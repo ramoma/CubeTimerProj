@@ -6,13 +6,15 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
 import javax.swing.Timer;
+import javax.swing.JTable;
 
 
 public class TimerInit implements KeyListener{
 
     public boolean timerOn = false;
     private TimerPanel panel;
-    private final Timer mainTimer = new Timer(1000, e->{
+    private static final TableHandler th = new TableHandler();
+    private final Timer mainTimer = new Timer(1, e->{
 
         panel.addTick();
 
@@ -34,15 +36,15 @@ public class TimerInit implements KeyListener{
 
         int action = keyEvent.getKeyCode();
         if(action == KeyEvent.VK_SPACE && !timerOn) {
+            panel.resetTimer();
             panel.readyTimer();
             setTimerGo();
-        } else {
-
-            panel.unreadyTimer();
-            stopTimer();
-
+            return;
         }
-
+        System.out.println("peen");
+        th.insertRowData(panel.getTime(), "here");
+        panel.unreadyTimer();
+        stopTimer();
     }
 
     @Override
@@ -51,7 +53,6 @@ public class TimerInit implements KeyListener{
         int action = keyEvent.getKeyCode();
         if(action == KeyEvent.VK_SPACE && !timerOn) {
             stopTimer();
-            panel.resetTimer();
             panel.unreadyTimer();
             return;
         }
@@ -78,4 +79,5 @@ public class TimerInit implements KeyListener{
             e.printStackTrace();
         }
     }
+
 }
