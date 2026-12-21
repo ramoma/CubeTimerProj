@@ -8,6 +8,7 @@ import javax.swing.JLabel;
 import javax.swing.JTextField;
 import javax.swing.JButton;
 import javax.swing.JOptionPane;
+import javax.swing.JScrollPane;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
@@ -26,7 +27,8 @@ public class MainWindow extends JFrame{
     private static ScrambleCreator sc = new ScrambleCreator();
     private static final JButton GenerateScramebleBtn = new JButton();
     private static final TimerPanel timerPanel = new TimerPanel();
-    private static final TimeTablePanel timeTablePanel = new TimeTablePanel();
+    private static final TableHandler th = new TableHandler();
+    private static TimerInit timer;
 
     public MainWindow(){
 
@@ -60,10 +62,10 @@ public class MainWindow extends JFrame{
             public void actionPerformed(ActionEvent actionEvent) {
 
                 scramblePanel.clearScrambleLabel();
-                if(ScrambleLengthInput.getText().isEmpty()){ checkLengthEmpty(); }
+                if(ScrambleLengthInput.getText().trim().isEmpty()){ checkLengthEmpty(); }
                 try{
                     
-                    int length = Integer.parseInt(ScrambleLengthInput.getText());
+                    int length = Integer.parseInt(ScrambleLengthInput.getText().trim());
 
                     String NewScramble = sc.createScramble(length);
 
@@ -79,6 +81,9 @@ public class MainWindow extends JFrame{
             }
         });
 
+        JScrollPane timeTablePanel = new JScrollPane(th);
+        timeTablePanel.setPreferredSize(new Dimension(360,90));
+
         ContentPanel.setLayout(new FlowLayout());
         ContentPanel.add(scramblePanel);
         ContentPanel.add(timerPanel);
@@ -91,10 +96,10 @@ public class MainWindow extends JFrame{
 
     private void checkLengthEmpty(){
 
-        if(ScrambleLengthInput.getText().isEmpty()) {
+        if(ScrambleLengthInput.getText().trim().isEmpty()) {
             String input = sc.createScramble(12);
             scramblePanel.createScrambleLabel(input);
-            sc.clearScramble(7);
+//            sc.clearScramble(12);
         }
     }
 
